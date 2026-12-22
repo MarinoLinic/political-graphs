@@ -30,16 +30,16 @@ import sys
 DEFAULT_SUMMARY_CSV = "region_summary.csv"
 
 EMOJI = {
-    "South Asia": "\U0001F1EE\U0001F1F3",                  # IN flag
-    "Sub-Saharan Africa": "\U0001F30D",                      # globe Africa/Europe
-    "Northeast Asia": "\U0001F1E8\U0001F1F3",                # CN flag
-    "Middle East & North Africa": "\U0001F54C",              # mosque
-    "Southeast Asia": "\U0001F1EE\U0001F1E9",                 # ID flag
-    "Latin America & Caribbean": "\U0001F30E",                # globe Americas
-    "Europe (incl. Russia)": "\U0001F1EA\U0001F1FA",          # EU flag
-    "North America": "\U0001F1FA\U0001F1F8",                  # US flag
-    "Central Asia": "\U0001F1FA\U0001F1FF",                   # UZ flag
-    "Oceania & Australasia": "\U0001F1E6\U0001F1FA",          # AU flag
+    "South Asia": "\U0001F1EE\U0001F1F3",
+    "Sub-Saharan Africa": "\U0001F30D",
+    "Northeast Asia": "\U0001F1E8\U0001F1F3",
+    "Middle East & North Africa": "\U0001F54C",
+    "Southeast Asia": "\U0001F1EE\U0001F1E9",
+    "Latin America & Caribbean": "\U0001F30E",
+    "Europe (incl. Russia)": "\U0001F1EA\U0001F1FA",
+    "North America": "\U0001F1FA\U0001F1F8",
+    "Central Asia": "\U0001F1FA\U0001F1FF",
+    "Oceania & Australasia": "\U0001F1E6\U0001F1FA",
 }
 
 # metric key in region_summary.csv -> (section title, footnote)

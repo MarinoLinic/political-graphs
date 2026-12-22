@@ -44,13 +44,11 @@ def main():
     country_csv = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_COUNTRY_CSV
     mapping_csv = sys.argv[2] if len(sys.argv) > 2 else DEFAULT_MAPPING_CSV
 
-    # Load mapping: ISO3 -> region
     region_by_iso3 = {}
     with open(mapping_csv, newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
             region_by_iso3[row["ISO3"]] = row["Region"]
 
-    # Load country data and aggregate
     totals = {m: defaultdict(float) for m in METRICS}
     counts = defaultdict(int)
     unmatched = []

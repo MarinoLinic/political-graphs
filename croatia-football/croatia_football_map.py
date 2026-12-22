@@ -35,18 +35,16 @@ for rname, rdata in REGIONS.items():
     for h in rdata["ids"]:
         hasc_to_region[h] = rname
 
-# ---------------------------------------------------------------------------
 # Modern palette -- a wine/magenta <-> teal duotone instead of the classic
 # red/blue ColorBrewer scheme. Anchored to data, so chip colors below are
 # literally pulled from the same scale (no separate palette to keep in sync).
-# ---------------------------------------------------------------------------
-PAGE_BG     = "#EAE3D8"   # outer page
-CARD_BG     = "#FCFAF6"   # card the chart sits on
-OCEAN       = "#E7EFEC"   # sea fill
-INK         = "#1E2B29"   # near-black text
-MUTED       = "#7A766D"   # source-line gray
-ACCENT_WINE = "#7A2049"   # under-represented chip / scale extreme
-ACCENT_TEAL = "#0B5C53"   # over-represented chip / scale extreme
+PAGE_BG     = "#EAE3D8"
+CARD_BG     = "#FCFAF6"
+OCEAN       = "#E7EFEC"
+INK         = "#1E2B29"
+MUTED       = "#7A766D"
+ACCENT_WINE = "#7A2049"
+ACCENT_TEAL = "#0B5C53"
 
 VMIN_FACTOR = 0.25
 VMAX_FACTOR = 3.00
@@ -70,9 +68,6 @@ def factor_to_color(factor):
 for rname, rdata in REGIONS.items():
     rdata["color"] = factor_to_color(rdata["factor"])
 
-# ---------------------------------------------------------------------------
-# Geometry
-# ---------------------------------------------------------------------------
 with open("gadm41_HRV_1.json", encoding="utf-8") as f:
     geojson = json.load(f)
 
@@ -119,10 +114,8 @@ map_w = x_max - x_min
 map_h = y_max - y_min
 aspect = map_w / map_h
 
-# ---------------------------------------------------------------------------
 # Layout, computed in inches so the map's true aspect ratio is always
 # honored exactly (see fix history -- this avoids the squish bug for good).
-# ---------------------------------------------------------------------------
 TITLE_H_IN        = 1.05
 SOURCE_H_IN       = 0.58
 LEFT_MARGIN_IN    = 0.30
@@ -139,7 +132,6 @@ FIG_H = TITLE_H_IN + MAP_H_IN + SOURCE_H_IN
 fig = plt.figure(figsize=(FIG_W, FIG_H))
 fig.patch.set_facecolor(PAGE_BG)
 
-# --- rounded "card" the whole chart sits on ---
 card_ax = fig.add_axes([0, 0, 1, 1], zorder=0)
 card_ax.axis("off")
 card_ax.patch.set_alpha(0)
@@ -190,7 +182,6 @@ ax.set_ylim(y_min - pad_y, y_max + pad_y)
 ax.set_aspect("equal")
 ax.axis("off")
 
-# --- labels: plain shadowed name + a bold value chip ---
 LABEL_POS = {
     "Dalmatia":           (16.85, 43.55),
     "Zagreb &\nCentral":  (16.00, 45.40),
@@ -226,7 +217,6 @@ for rname, (lon, lat) in LABEL_POS.items():
         [pe.withSimplePatchShadow(offset=(1.5, -1.8), alpha=0.30, shadow_rgbFace="#000000")]
     )
 
-# --- colorbar ---
 sm = cm.ScalarMappable(cmap=cmap, norm=norm)
 sm.set_array([])
 cb = fig.colorbar(sm, cax=cax, extend="neither")
@@ -243,7 +233,6 @@ for lbl in cb.ax.get_yticklabels():
 cb.ax.tick_params(length=0)
 cax.axhline(y=0, color=INK, linewidth=1.1, linestyle=(0, (4, 3)), alpha=0.55)
 
-# --- titles ---
 ax.text(0.0, 1.135, "Regional Representation in Croatian Football",
          transform=ax.transAxes, ha="left", va="bottom",
          fontsize=17, fontweight="bold", color=INK)
@@ -262,7 +251,6 @@ fig.text(
     ha="left", va="center", fontsize=7, color=MUTED,
 )
 
-# --- credit tag ---
 fig.text(
     1 - RIGHT_MARGIN_IN/FIG_W*0.55, SOURCE_H_IN / FIG_H * 0.30,
     "@MarinoLinich",

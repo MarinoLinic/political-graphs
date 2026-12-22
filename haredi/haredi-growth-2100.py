@@ -6,9 +6,6 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patheffects import withStroke
 
-# =============================================================================
-# PROJECT SETUP
-# =============================================================================
 file   = "images/haredi_population_2100"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 file = os.path.join(SCRIPT_DIR, file)
@@ -17,17 +14,9 @@ author = "@MarinoLinich"
 source = "Sources: Pew Research Center, JPR, Prof. Joshua Comenetz"
 title  = "Ultra-Orthodox (Haredi) Jewish Population in the USA"
 
-# =============================================================================
-# THEME SELECTOR
-# =============================================================================
-# Choose one of: "dark" | "light" | "amber" | "midnight" | "nordic" | "neon"
 THEME = "light"
 
-# =============================================================================
-# COLORS  (set by theme)
-# =============================================================================
 _THEMES = {
-    # ── Dark (original) ──────────────────────────────────────────────────────
     "dark": dict(
         BG            = "#090c14",
         BG_AX         = "#0c1020",
@@ -52,7 +41,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#283848",
         COL_GLOW      = "#090c14",
     ),
-    # ── Light ────────────────────────────────────────────────────────────────
     "light": dict(
         BG            = "#f4f1eb",
         BG_AX         = "#ffffff",
@@ -77,7 +65,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#c0b8a8",
         COL_GLOW      = "#f4f1eb",
     ),
-    # ── Amber (warm dark) ────────────────────────────────────────────────────
     "amber": dict(
         BG            = "#110d08",
         BG_AX         = "#160f09",
@@ -102,7 +89,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#403020",
         COL_GLOW      = "#110d08",
     ),
-    # ── Midnight Blue ────────────────────────────────────────────────────────
     "midnight": dict(
         BG            = "#03060f",
         BG_AX         = "#050a18",
@@ -127,7 +113,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#102848",
         COL_GLOW      = "#03060f",
     ),
-    # ── Nordic ───────────────────────────────────────────────────────────────
     "nordic": dict(
         BG            = "#e8eef4",
         BG_AX         = "#f4f8fc",
@@ -152,7 +137,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#b0c0d0",
         COL_GLOW      = "#e8eef4",
     ),
-    # ── Neon Tokyo ───────────────────────────────────────────────────────────
     "neon": dict(
         BG            = "#08060e",
         BG_AX         = "#0d0a16",
@@ -203,9 +187,6 @@ COL_LEG_LBL   = _c["COL_LEG_LBL"]
 COL_LEG_EDGE  = _c["COL_LEG_EDGE"]
 COL_GLOW      = _c["COL_GLOW"]
 
-# =============================================================================
-# TEXT SIZES & STYLES
-# =============================================================================
 FS_TITLE      = 26
 FS_AXIS_LBL   = 15
 FS_TICK       = 14
@@ -222,9 +203,6 @@ FF_TITLE      = "serif"
 FS_TITLE_PAD  = 20
 FI_HANDLE     = "italic"
 
-# =============================================================================
-# FIGURE & EXPORT
-# =============================================================================
 FIG_W         = 14
 FIG_H         = 9.6
 FIG_DPI       = 400
@@ -245,9 +223,6 @@ HANDLE_GLOW_LW   = 4
 # Scaled up relative to original because max pop hits ~11M instead of ~5.4M
 FIXED_OFFSET  = 850_000
 
-# =============================================================================
-# DATA
-# =============================================================================
 years      = np.arange(2000, 2101, 1)
 base_year  = 2020
 base_pop   = 700_000
@@ -281,9 +256,6 @@ for yr in milestone_years:
     label = "700K  (2020)" if yr == 2020 else fmt_pop(proj(yr))
     milestones[yr] = (p, label)
 
-# =============================================================================
-# FIGURE
-# =============================================================================
 fig = plt.figure(figsize=(FIG_W, FIG_H))
 fig.patch.set_facecolor(BG)
 
@@ -295,7 +267,6 @@ ax = fig.add_axes((
 ))
 ax.set_facecolor(BG_AX)
 
-# Gradient projected line
 proj_mask = years >= 2020
 px = years[proj_mask]
 py = population[proj_mask]
@@ -308,14 +279,12 @@ for i in range(len(px) - 1):
     t = i / (len(px) - 2)
     ax.fill_between(px[i:i+2], py[i:i+2], alpha=0.06, color=cmap_proj(t))
 
-# Historical line & fill
 ax.fill_between(hist_years, hist_pops, alpha=0.18, color=COL_FILL_H)
 ax.plot(hist_years, hist_pops,
         color=COL_HIST, linewidth=3.4, solid_capstyle="round", zorder=5)
 ax.scatter(hist_years, hist_pops,
            color=COL_HIST, s=72, zorder=6, edgecolors=BG, linewidths=1.0)
 
-# Milestones
 for yr, (pop_val, label) in milestones.items():
     t = max(0.0, (yr - 2020) / (2100 - 2020))
     dot_color = COL_HIST if yr <= 2020 else cmap_proj(t)
@@ -332,11 +301,9 @@ for yr, (pop_val, label) in milestones.items():
     ax.scatter([yr], [pop_val], color=dot_color, s=72, zorder=7,
                edgecolors=BG, linewidths=1.0)
 
-# Base Year marker
 ax.axvline(x=2020, color=COL_MARK, linewidth=0.8,
            linestyle="--", alpha=0.3, zorder=3)
 
-# Axes styling
 y_max = proj(2100) * 1.20
 ax.set_xlim(1998, 2104)
 ax.set_ylim(-y_max * 0.015, y_max)
@@ -351,7 +318,6 @@ ax.tick_params(colors=COL_TICK, labelsize=FS_TICK)
 ax.grid(axis="y", color=COL_GRID_Y, linewidth=0.7, linestyle="--")
 ax.grid(axis="x", color=COL_GRID_X, linewidth=0.45, linestyle=":")
 
-# Title
 fig.text(MARGIN["left"], 1.0 - MARGIN["top"] * 0.5,
          title,
          color=COL_TITLE, fontsize=FS_TITLE,
@@ -362,7 +328,6 @@ fig.text(MARGIN["left"], 1.0 - MARGIN["top"] * 0.5,
 ax.set_xlabel("Year", color=COL_AXIS_LBL, fontsize=FS_AXIS_LBL, labelpad=12)
 ax.set_ylabel("Population", color=COL_AXIS_LBL, fontsize=FS_AXIS_LBL, labelpad=12)
 
-# Legend
 hist_patch = mpatches.Patch(color=COL_HIST, label="Historical data")
 proj_patch = mpatches.Patch(color=COL_PROJ_A,
                              label=f"Projected  ·  2020–2100  ·  ~{growth_rate*100:.1f}%/yr")
@@ -377,12 +342,10 @@ ax.legend(handles=[hist_patch, proj_patch],
           handleheight=1.3,
           borderpad=1.0)
 
-# Source
 fig.text(MARGIN["left"], CAPTION_Y, source,
          fontsize=FS_SOURCE, color=COL_SOURCE, ha="left", va=CAPTION_VA,
          transform=fig.transFigure)
 
-# Username
 fig.text(1.0 - MARGIN["right"], CAPTION_Y, author,
          fontsize=FS_HANDLE_NEW, color=COL_HANDLE,
          ha="right", va=CAPTION_VA,

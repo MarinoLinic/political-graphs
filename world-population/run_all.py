@@ -67,7 +67,6 @@ def main():
     CSV_DIR.mkdir(parents=True, exist_ok=True)
     TXT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Step 1: per-country extraction -> output/csv/country_data_<year>.csv
     run(
         ["python3", str(SCRIPTS_DIR / "extract_country_data.py"),
          str(XLSX_PATH), year],
@@ -75,7 +74,6 @@ def main():
     )
     country_csv = CSV_DIR / f"country_data_{year}.csv"
 
-    # Step 2: roll up into regions -> output/csv/region_summary.csv
     run(
         ["python3", str(SCRIPTS_DIR / "aggregate_by_region.py"),
          str(country_csv), str(MAPPING_PATH)],
@@ -83,7 +81,6 @@ def main():
     )
     region_csv = CSV_DIR / "region_summary.csv"
 
-    # Step 3: render summary text -> output/txt/population_summary.md
     run(
         ["python3", str(SCRIPTS_DIR / "generate_summary_text.py"),
          str(region_csv)],

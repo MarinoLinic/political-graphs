@@ -50,12 +50,9 @@ import matplotlib.colors as mcolors
 import matplotlib.patheffects as pe
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
-# ---------------------------------------------------------------------------
 # Paths — anchored to the project root (this script lives in scripts/), so
 # it doesn't matter what directory you launch python3 from.
-# ---------------------------------------------------------------------------
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__ if "__file__" in dir() else os.path.abspath(sys.argv[0])))
-# generate_charts.py lives in scripts/; the project root is one level up
 BASE_DIR = os.path.dirname(SCRIPT_DIR) if os.path.basename(SCRIPT_DIR) == "scripts" else SCRIPT_DIR
 CSV_DIR = os.path.join(BASE_DIR, "output", "csv")
 IMG_DIR = os.path.join(BASE_DIR, "output", "images")
@@ -67,9 +64,6 @@ YEAR = sys.argv[1] if len(sys.argv) > 1 else "2025"
 COUNTRY_CSV = os.path.join(CSV_DIR, f"country_data_{YEAR}.csv")
 REGION_CSV = os.path.join(CSV_DIR, "region_summary.csv")
 
-# ---------------------------------------------------------------------------
-# Shared visual identity (same family used elsewhere in this project)
-# ---------------------------------------------------------------------------
 PAGE_BG     = "#EAE3D8"
 CARD_BG     = "#FCFAF6"
 INK         = "#1E2B29"
@@ -120,10 +114,6 @@ def load_country_data():
     return rows
 
 
-# ---------------------------------------------------------------------------
-# Card / title / footer helpers shared by every chart for a consistent look
-# ---------------------------------------------------------------------------
-
 def add_card(fig):
     card_ax = fig.add_axes((0, 0, 1, 1), zorder=0)
     card_ax.axis("off")
@@ -173,9 +163,6 @@ def save(fig, name):
     print("Saved:", out_path)
 
 
-# ===========================================================================
-# CHARTS 01-05: ranked horizontal bar, one per metric
-# ===========================================================================
 BAR_METRICS = [
     ("01_total_population_by_region.png", "TotalPop_M", "Total Population by Region",
      f"All ages · {YEAR} estimates"),
@@ -227,10 +214,6 @@ def chart_ranked_bar(rows, value_key, filename, title, subtitle):
                "Source: UN World Population Prospects 2024, medium variant.")
     save(fig, filename)
 
-
-# ===========================================================================
-# CHART 06: treemap
-# ===========================================================================
 
 def squarify(values, x, y, w, h):
     if not values:
@@ -334,10 +317,6 @@ def chart_treemap(rows):
     save(fig, "06_population_treemap.png")
 
 
-# ===========================================================================
-# CHART 07: donut
-# ===========================================================================
-
 def chart_donut(rows):
     data = sorted(rows, key=lambda r: r["TotalPop_M"], reverse=True)
     names = [r["Region"] for r in data]
@@ -366,10 +345,6 @@ def chart_donut(rows):
                "Source: UN World Population Prospects 2024, medium variant.")
     save(fig, "07_population_share_donut.png")
 
-
-# ===========================================================================
-# CHART 08: age-structure stacked bars (0-19 / 20-39 / 40-64 / 65+)
-# ===========================================================================
 
 def chart_age_structure(rows):
     data = sorted(rows, key=lambda r: r["Age0to4_pct"], reverse=True)
@@ -417,7 +392,6 @@ def chart_age_structure(rows):
     save(fig, "08_age_structure_by_region.png")
 
 
-# ===========================================================================
 # CHARTS 09-12: demographic share vs. total population share — paired bars
 #
 # For each age metric, each region gets two side-by-side bars:
@@ -425,7 +399,6 @@ def chart_age_structure(rows):
 #   - its share of THAT demographic globally (coloured bar)
 # Sorted by demographic share descending so the most over-represented
 # regions rise to the top.
-# ===========================================================================
 
 SHARE_METRICS = [
     ("09_share_comparison_under40.png",
@@ -446,7 +419,6 @@ SHARE_METRICS = [
      f"Each region's % of world 65+ population vs. its % of world total · {YEAR}"),
 ]
 
-# Grouped bar colours
 _COL_DEMO  = ACCENT_TEAL   # main bar — demographic share
 _COL_REF   = "#C2BAB0"     # thin reference bar — total pop share
 _COL_OVER  = ACCENT_TEAL
@@ -493,20 +465,16 @@ def chart_share_comparison(rows, demo_key, total_key, filename, title, subtitle)
         over        = demo >= total
         main_color  = _COL_OVER if over else _COL_UNDER
 
-        # Main (demographic) bar
         ax.bar(x_main[i], demo, width=w_main, color=main_color,
                align="edge", zorder=3, linewidth=0)
 
-        # Thin reference bar
         ax.bar(x_ref[i], total, width=w_ref, color=_COL_REF,
                align="edge", zorder=3, linewidth=0)
 
-        # Value label above main bar
         ax.text(x_main[i] + w_main / 2, demo + ymax * 0.02,
                 f"{demo:.1f}%", ha="center", va="bottom",
                 fontsize=8, fontweight="bold", color=main_color, zorder=4)
 
-        # Value label above reference bar
         reference_label_y = total + ymax * 0.02
         if abs(demo - total) < ymax * 0.06:
             reference_label_y = max(demo, total) + ymax * 0.08
@@ -531,7 +499,6 @@ def chart_share_comparison(rows, demo_key, total_key, filename, title, subtitle)
                        fontsize=8.5, color=INK, linespacing=1.3)
     ax.tick_params(axis="x", length=0, pad=8)
 
-    # Y-axis
     ax.set_xlim(-0.55, n - 0.2)
     ax.set_ylim(0, ymax)
     ax.tick_params(axis="y", colors=MUTED, labelsize=8)
@@ -558,10 +525,6 @@ def chart_share_comparison(rows, demo_key, total_key, filename, title, subtitle)
                "Source: UN World Population Prospects 2024, medium variant.", position=0.20)
     save(fig, filename)
 
-
-# ===========================================================================
-# CHART 13: bubble chart — region size vs. youth share
-# ===========================================================================
 
 def chart_bubble(rows):
     data = rows
@@ -595,12 +558,10 @@ def chart_bubble(rows):
     save(fig, "13_youth_share_vs_size_bubble.png")
 
 
-# ===========================================================================
 # CHARTS 11-15: world map choropleths — age-share metrics (optional — needs a shapefile)
 # Each map shows one age-band's share of each country's population.
 # The total-population choropleth is intentionally omitted: India and China
 # dominate so completely that every other country washes out.
-# ===========================================================================
 
 MAP_METRICS = [
     ("Under40_pct",   "14_world_map_under40_pct.png",
@@ -650,7 +611,6 @@ def chart_world_maps(country_rows):
 
     by_iso3 = {r["ISO3"]: r for r in country_rows}
 
-    # Attach all age-share columns to the geodataframe up front
     for col, *_ in MAP_METRICS:
         world[col] = world[iso_col].map(
             lambda code, c=col: by_iso3[code][c] if code in by_iso3 else None)
@@ -697,10 +657,6 @@ def chart_world_maps(country_rows):
     for column, filename, title, subtitle, reverse in MAP_METRICS:
         draw_map(column, filename, title, subtitle, reverse_cmap=reverse)
 
-
-# ===========================================================================
-# MAIN
-# ===========================================================================
 
 def main():
     region_rows = load_region_summary()

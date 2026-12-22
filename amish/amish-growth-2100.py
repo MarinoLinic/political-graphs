@@ -6,9 +6,6 @@ import numpy as np
 from matplotlib.colors import LinearSegmentedColormap
 from matplotlib.patheffects import withStroke
 
-# =============================================================================
-# PROJECT SETUP
-# =============================================================================
 file   = "images/amish_population_2100"
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 file = os.path.join(SCRIPT_DIR, file)
@@ -17,17 +14,9 @@ author = "@MarinoLinich"
 source = "Source: Young Center for Anabaptist & Pietist Studies, Elizabethtown College"
 title  = "Amish Population in the USA"
 
-# =============================================================================
-# THEME SELECTOR
-# =============================================================================
-# Choose one of: "dark" | "light" | "amber" | "midnight" | "nordic" | "neon"
 THEME = "light"
 
-# =============================================================================
-# COLORS  (set by theme)
-# =============================================================================
 _THEMES = {
-    # ── Dark (original) ──────────────────────────────────────────────────────
     "dark": dict(
         BG            = "#090c14",
         BG_AX         = "#0c1020",
@@ -47,12 +36,11 @@ _THEMES = {
         COL_ANNOT_EC  = "#304050",
         COL_ANNOT_AR  = "#304858",
         COL_SOURCE    = "#485e72",
-        COL_HANDLE    = "#c8e8f8",   # username: light cyan-white, clearly visible
+        COL_HANDLE    = "#c8e8f8",
         COL_LEG_LBL   = "#a0bcd0",
         COL_LEG_EDGE  = "#283848",
         COL_GLOW      = "#090c14",
     ),
-    # ── Light ────────────────────────────────────────────────────────────────
     "light": dict(
         BG            = "#f4f1eb",
         BG_AX         = "#ffffff",
@@ -72,12 +60,11 @@ _THEMES = {
         COL_ANNOT_EC  = "#b0a898",
         COL_ANNOT_AR  = "#908880",
         COL_SOURCE    = "#909080",
-        COL_HANDLE    = "#4a3080",   # username: deep violet, stands out on light bg
+        COL_HANDLE    = "#4a3080",
         COL_LEG_LBL   = "#404030",
         COL_LEG_EDGE  = "#c0b8a8",
         COL_GLOW      = "#f4f1eb",
     ),
-    # ── Amber (warm dark — parchment tones on deep brown) ────────────────────
     "amber": dict(
         BG            = "#110d08",
         BG_AX         = "#160f09",
@@ -97,12 +84,11 @@ _THEMES = {
         COL_ANNOT_EC  = "#503820",
         COL_ANNOT_AR  = "#503820",
         COL_SOURCE    = "#604830",
-        COL_HANDLE    = "#f0c878",   # username: warm gold, vivid against dark brown
+        COL_HANDLE    = "#f0c878",
         COL_LEG_LBL   = "#c0a070",
         COL_LEG_EDGE  = "#403020",
         COL_GLOW      = "#110d08",
     ),
-    # ── Midnight Blue — deep navy, electric blue + neon green, terminal feel ─
     "midnight": dict(
         BG            = "#03060f",
         BG_AX         = "#050a18",
@@ -127,7 +113,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#102848",
         COL_GLOW      = "#03060f",
     ),
-    # ── Nordic — cool grey-white, icy blue tones, soft Scandinavian feel ─────
     "nordic": dict(
         BG            = "#e8eef4",
         BG_AX         = "#f4f8fc",
@@ -152,7 +137,6 @@ _THEMES = {
         COL_LEG_EDGE  = "#b0c0d0",
         COL_GLOW      = "#e8eef4",
     ),
-    # ── Neon Tokyo — near-black, hot pink + electric lime, cyberpunk ─────────
     "neon": dict(
         BG            = "#08060e",
         BG_AX         = "#0d0a16",
@@ -203,57 +187,47 @@ COL_LEG_LBL   = _c["COL_LEG_LBL"]
 COL_LEG_EDGE  = _c["COL_LEG_EDGE"]
 COL_GLOW      = _c["COL_GLOW"]
 
-# =============================================================================
-# TEXT SIZES & STYLES
-# =============================================================================
 FS_TITLE      = 26
 FS_AXIS_LBL   = 15
 FS_TICK       = 14
 FS_LEGEND     = 14
 FS_ANNOT      = 14
 FS_SOURCE     = 11
-FS_HANDLE     = 17           # kept for reference; actual size set by FS_HANDLE_NEW below
+FS_HANDLE     = 17
 
 FW_TITLE      = "bold"
 FW_ANNOT      = "bold"
 FW_HANDLE     = "bold"
 
 FF_TITLE      = "serif"
-FS_TITLE_PAD  = 20          # padding between title and top of axes
+FS_TITLE_PAD  = 20
 FI_HANDLE     = "italic"
 
-# =============================================================================
-# FIGURE & EXPORT
-# =============================================================================
-FIG_W         = 14          # figure width in inches
-FIG_H         = 9.6         # figure height in inches
+FIG_W         = 14
+FIG_H         = 9.6
 FIG_DPI       = 400
 
 # Explicit margin fractions — fraction of figure width/height reserved as
 # whitespace on each side. Tune these to control padding symmetry.
 # bbox_inches="tight" is intentionally NOT used on save so these are respected.
 MARGIN = dict(
-    top    = 0.12,   # above axes (title lives here)
-    bottom = 0.16,   # below axes (source + username live here; extra space for x-label)
-    left   = 0.09,   # left of axes (y-axis label + ticks live here)
-    right  = 0.04,   # right of axes
+    top    = 0.12,
+    bottom = 0.16,
+    left   = 0.09,
+    right  = 0.04,
 )
 
 # Caption row — vertical position of source & username within the bottom margin.
 # Expressed as a fraction of the full figure height (not relative to margin).
 # Keep this well below MARGIN["bottom"] so it never overlaps the x-axis label.
-CAPTION_Y        = 0.032   # y position (figure fraction) for source & username baseline
-CAPTION_VA       = "bottom"  # vertical anchor for caption text
+CAPTION_Y        = 0.032
+CAPTION_VA       = "bottom"
 
-# Username styling
-FS_HANDLE_NEW    = 20        # slightly larger than before
-HANDLE_GLOW_LW   = 4        # linewidth of the glow/stroke path effect
+FS_HANDLE_NEW    = 20
+HANDLE_GLOW_LW   = 4
 
-FIXED_OFFSET  = 430_000     # uniform vertical offset for milestone annotations
+FIXED_OFFSET  = 430_000
 
-# =============================================================================
-# DATA
-# =============================================================================
 years      = np.arange(2000, 2101, 1)
 base_year  = 2025
 base_pop   = 411_000
@@ -289,9 +263,6 @@ for yr in milestone_years:
     label = "411K  (2025)" if yr == 2025 else fmt_pop(proj(yr))
     milestones[yr] = (p, label)
 
-# =============================================================================
-# FIGURE
-# =============================================================================
 fig = plt.figure(figsize=(FIG_W, FIG_H))
 fig.patch.set_facecolor(BG)
 
@@ -305,7 +276,6 @@ ax = fig.add_axes((
 ))
 ax.set_facecolor(BG_AX)
 
-# Gradient projected line
 proj_mask = years >= 2025
 px = years[proj_mask]
 py = population[proj_mask]
@@ -318,14 +288,12 @@ for i in range(len(px) - 1):
     t = i / (len(px) - 2)
     ax.fill_between(px[i:i+2], py[i:i+2], alpha=0.06, color=cmap_proj(t))
 
-# Historical line & fill
 ax.fill_between(hist_years, hist_pops, alpha=0.18, color=COL_FILL_H)
 ax.plot(hist_years, hist_pops,
         color=COL_HIST, linewidth=3.4, solid_capstyle="round", zorder=5)
 ax.scatter(hist_years, hist_pops,
            color=COL_HIST, s=72, zorder=6, edgecolors=BG, linewidths=1.0)
 
-# Milestones
 for yr, (pop_val, label) in milestones.items():
     t = max(0.0, (yr - 2025) / (2100 - 2025))
     dot_color = COL_HIST if yr <= 2025 else cmap_proj(t)
@@ -342,11 +310,9 @@ for yr, (pop_val, label) in milestones.items():
     ax.scatter([yr], [pop_val], color=dot_color, s=72, zorder=7,
                edgecolors=BG, linewidths=1.0)
 
-# Today marker
 ax.axvline(x=2025, color=COL_MARK, linewidth=0.8,
            linestyle="--", alpha=0.3, zorder=3)
 
-# Axes styling
 y_max = proj(2100) * 1.20
 ax.set_xlim(1998, 2104)
 ax.set_ylim(-y_max * 0.015, y_max)
@@ -373,7 +339,6 @@ fig.text(MARGIN["left"], 1.0 - MARGIN["top"] * 0.5,
 ax.set_xlabel("Year", color=COL_AXIS_LBL, fontsize=FS_AXIS_LBL, labelpad=12)
 ax.set_ylabel("Population", color=COL_AXIS_LBL, fontsize=FS_AXIS_LBL, labelpad=12)
 
-# Legend
 hist_patch = mpatches.Patch(color=COL_HIST, label="Historical data")
 proj_patch = mpatches.Patch(color=COL_PROJ_A,
                              label=f"Projected  ·  2025–2100  ·  ~{growth_rate*100:.1f}%/yr")
