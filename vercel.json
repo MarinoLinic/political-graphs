@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "redirects": [
+    { "source": "/", "destination": "/charts/", "permanent": false },
+    { "source": "/charts", "destination": "/charts/", "permanent": true },
+    { "source": "/about", "destination": "https://www.whiteatlas.org/about/", "permanent": false },
+    { "source": "/victims", "destination": "https://www.whiteatlas.org/victims/", "permanent": false },
+    { "source": "/martyrs", "destination": "https://www.whiteatlas.org/martyrs/", "permanent": false },
+    { "source": "/debanking", "destination": "https://www.whiteatlas.org/debanking/", "permanent": false },
+    { "source": "/replacement/", "destination": "https://www.whiteatlas.org/replacement/", "permanent": false },
+    { "source": "/reference/:path*", "destination": "https://www.whiteatlas.org/reference/:path*", "permanent": false }
+  ]
+}

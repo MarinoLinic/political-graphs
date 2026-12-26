@@ -1,0 +1,65 @@
+---
+import '../styles/global.css'
+import nav from 'white-atlas-shell/nav.json'
+import ScrollNav from '../components/ScrollNav.astro'
+import Analytics from '@vercel/analytics/astro'
+import SiteTheme from '../components/SiteTheme.astro'
+
+interface Props {
+	title:        string
+	description?: string
+	canonical?:   string
+	ogImage?:     string
+}
+
+const {
+	title,
+	description = 'Maps, records, and political analysis of demographic change in Europe and the West.',
+	canonical,
+	ogImage = 'https://whiteatlas.org/og.png',
+} = Astro.props
+
+const canonicalURL = canonical ?? new URL(Astro.url.pathname, Astro.site).href
+
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- Preconnect for external resources -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="preconnect" href="https://flagcdn.com" />
+		<meta name="description"  content={description} />
+		<meta name="robots"       content="index, follow" />
+		<link rel="canonical"     href={canonicalURL} />
+
+		<!-- Open Graph -->
+		<meta property="og:title"       content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type"        content="website" />
+		<meta property="og:url"         content={canonicalURL} />
+		<meta property="og:image"       content={ogImage} />
+		<meta property="og:site_name"   content={nav.siteTitle} />
+
+		<!-- Twitter / X -->
+		<meta name="twitter:card"        content="summary_large_image" />
+		<meta name="twitter:site"        content={`@${nav.xHandle}`} />
+		<meta name="twitter:title"       content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image"       content={ogImage} />
+
+		<title>{title}</title>
+		<SiteTheme />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<Analytics />
+	</head>
+	<body>
+		<slot />
+		<ScrollNav />
+
+	</body>
+</html>

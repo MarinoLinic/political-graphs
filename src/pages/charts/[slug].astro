@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import Navigation from '../../components/Navigation.astro'
+import Footer from '../../components/Footer.astro'
+import charts from '../../data/charts.json'
+
+export function getStaticPaths() {
+	return charts.map(chart => ({ params: { slug: chart.slug }, props: { chart } }))
+}
+
+const { chart } = Astro.props
+const canonicalUrl = new URL(chart.url, Astro.site).href
+const imageUrl = new URL(chart.image, Astro.site).href
+const shareText = encodeURIComponent(`${chart.title} — White Atlas`)
+const shareUrl = encodeURIComponent(canonicalUrl)
+---
+
+<BaseLayout title={`${chart.title} — White Atlas`} description={chart.description} ogImage={imageUrl} canonical={canonicalUrl}>
+	<div class="detail-page min-h-dvh flex flex-col">
+		<Navigation />
+		<main class="detail-shell flex-1">
+			<header class="detail-header">
+				<a href="/charts" class="back">← All charts</a>
+				<div class="header-grid">
+					<div>
+						<div class="meta"><span>{chart.kind}</span><time datetime={chart.published}>{new Date(`${chart.published}T00:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'long', year: 'numeric' })}</time></div>
+						<h1>{chart.title}</h1>
+					</div>
+					<p class="description">{chart.description}</p>
+				</div>
+			</header>
+
+			<figure class="plate">
+				<a href={chart.image} target="_blank" class="image-link" aria-label="Open full resolution image">
+					<img src={chart.image} alt={chart.description} width={chart.width} height={chart.height} />
+				</a>
+				<figcaption>
+					<div class="plate-actions">
+						<a href={chart.image} target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+						<a href={chart.image} download>Download full resolution <span aria-hidden="true">↓</span></a>
+					</div>
+				</figcaption>
+			</figure>
+
+			{chart.extra_images?.map(img => (
+				<figure class="plate">
+					<a href={img.image} target="_blank" class="image-link" aria-label="Open full resolution image">
+						<img src={img.image} alt={img.label || chart.description} width={img.width} height={img.height} loading="lazy" />
+					</a>
+					<figcaption>
+						{img.label && <span>{img.label}</span>}
+						<div class="plate-actions">
+							<a href={img.image} target="_blank" rel="noopener">Open full size <span aria-hidden="true">↗</span></a>
+							<a href={img.image} download>Download full resolution <span aria-hidden="true">↓</span></a>
+						</div>
+					</figcaption>
+				</figure>
+			))}
+
+			<div class="detail-grid">
+				<article class="reading">
+					<p class="section-label">What this shows</p>
+					<p class="summary">{chart.summary}</p>
+					<div class="tags">{chart.tags.map(tag => <a href={`/charts#${encodeURIComponent(tag)}`}>{tag}</a>)}</div>
+				</article>
+				<aside>
+					<section class="share-block">
+						<p class="section-label">Share chart</p>
+						<a href={`https://twitter.com/intent/tweet?text=${shareText}&url=${shareUrl}`} target="_blank" rel="noopener noreferrer">Post on X ↗</a>
+						<button id="copy-link" data-url={canonicalUrl}>Copy page link</button>
+						<a href={chart.image} download>Download image ↓</a>
+					</section>
+					<section class="source-block">
+						<p class="section-label">Sources</p>
+						<ol>{chart.sources.map(source => <li><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a></li>)}</ol>
+					</section>
+				</aside>
+			</div>
+		</main>
+		<Footer />
+	</div>
+</BaseLayout>
+
+<script>
+	const button = document.querySelector<HTMLButtonElement>('#copy-link')
+	button?.addEventListener('click', async () => {
+		await navigator.clipboard.writeText(button.dataset.url ?? location.href)
+		button.textContent = 'Link copied ✓'
+		setTimeout(() => { button.textContent = 'Copy page link' }, 1800)
+	})
+</script>
+
+<style>
+	.detail-page { background: var(--color-paper); }
+	.detail-shell { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem 6rem; border-left: 1px solid var(--color-rule); border-right: 1px solid var(--color-rule); }
+	.detail-header { padding: 2rem clamp(0rem, 5vw, 4rem) 3.5rem; }
+	.back { display: inline-block; margin-bottom: 4rem; border: 0; color: var(--color-muted); font: 600 .7rem/1 var(--font-label); letter-spacing: .1em; text-transform: uppercase; }
+	.header-grid { display: grid; grid-template-columns: 1.6fr .7fr; align-items: end; gap: 3rem; }
+	.meta, .section-label, figcaption, .tags a, .share-block a, .share-block button { font-family: var(--font-label); font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
+	.meta { display: flex; gap: 1rem; margin-bottom: 1.2rem; color: var(--color-muted); font-size: .68rem; }
+	.meta span { color: var(--color-signal); }
+	h1 { max-width: 850px; margin: 0; font-size: clamp(2.6rem, 5.5vw, 5rem); line-height: .92; letter-spacing: -.045em; }
+	.description { margin: 0 0 .4rem; color: var(--color-muted); font-size: 1.05rem; line-height: 1.6; }
+	.plate { position: relative; z-index: 51; margin: 0; padding: clamp(1rem, 3vw, 2.5rem); background: var(--color-paper-deep); border-top: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); }
+	.image-link { display: block; border: 0; background: var(--color-surface); box-shadow: 0 12px 35px color-mix(in srgb, var(--color-ink) 9%, transparent); }
+	.image-link img { display: block; width: 100%; height: auto; }
+	figcaption { padding-top: .5rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; color: var(--color-muted); font-size: .64rem; }
+	.plate-actions { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+	.plate-actions a { display: inline-flex; min-height: 44px; align-items: center; gap: .25rem; border: 0; }
+	.detail-grid { display: grid; grid-template-columns: 1.55fr .75fr; }
+	.reading { padding: clamp(3rem, 7vw, 6rem) clamp(0rem, 6vw, 5rem); border-right: 1px solid var(--color-rule); }
+	.section-label { margin-bottom: 1.2rem; color: var(--color-signal); font-size: .68rem; }
+	.summary { max-width: 720px; margin: 0; font-family: var(--font-display); font-size: clamp(1.45rem, 2.6vw, 2.15rem); line-height: 1.38; }
+	.tags { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+	.tags a { padding: .35rem .55rem; color: var(--color-atlas); background: color-mix(in srgb, var(--color-atlas) 7%, transparent); border: 0; font-size: .6rem; }
+	aside section { padding: 2rem; border-bottom: 1px solid var(--color-rule); }
+	.share-block { display: grid; gap: .2rem; }
+	.share-block .section-label { margin-bottom: 1rem; }
+	.share-block a, .share-block button { padding: .8rem 0; text-align: left; color: var(--color-ink); background: transparent; border: 0; border-bottom: 1px solid var(--color-rule); font-size: .68rem; }
+	.share-block a:hover, .share-block button:hover { color: var(--color-signal); }
+	.source-block ol { margin: 0; padding-left: 1.2rem; }
+	.source-block li { margin-bottom: .8rem; color: var(--color-muted); font-size: .85rem; line-height: 1.45; }
+	.source-block a { border: 0; }
+	@media (max-width: 760px) {
+		.header-grid, .detail-grid { grid-template-columns: 1fr; }
+		.back { margin-bottom: 3rem; }
+		.reading { border-right: 0; border-bottom: 1px solid var(--color-rule); }
+		figcaption { flex-direction: column; align-items: flex-start; gap: 0; }
+	}
+	@media (max-width: 480px) {
+		.detail-shell { padding-inline-end: 56px; }
+	}
+</style>

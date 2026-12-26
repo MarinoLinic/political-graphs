@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Layout helpers ─────────────────────────────────── */
+
+.min-h-dvh {
+	min-height: 100vh;
+	min-height: 100dvh;
+}
+
+/* ─── Root ───────────────────────────────────────────── */
+
+:root {
+	/* Tokens are emitted by SiteTheme from src/lib/theme.mjs. */
+	font-family: var(--font-serif);
+	line-height: 1.6;
+	font-weight: 400;
+	color: var(--color-text);
+	background-color: var(--color-paper);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	scrollbar-width: thin;
+	scrollbar-color: var(--color-ink) transparent;
+}
+
+/* ─── Selection ──────────────────────────────────────── */
+
+::selection { background: var(--color-signal); color: var(--color-surface); }
+
+/* ─── Typography ─────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-display);
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	color: var(--color-ink);
+}
+
+h1 { font-size: 52px; }
+h2 { font-size: 32px; }
+h3 { font-size: 26px; }
+h4 { font-size: 20px; }
+h5 { font-size: 18px; }
+
+p {
+	font-weight: 400;
+	font-size: 16px;
+	line-height: 1.72;
+}
+
+/* ─── Links ──────────────────────────────────────────── */
+
+a {
+	font-weight: 600;
+	color: var(--color-atlas);
+	text-decoration: none;
+	text-underline-offset: 3px;
+	transition: color 0.15s;
+}
+a:hover { color: var(--color-signal); }
+
+/* ─── Buttons ────────────────────────────────────────── */
+
+button {
+	border-radius: 0;
+	border: 1px solid var(--color-rule);
+	padding: 0.6em 1.2em;
+	font-size: 15px;
+	font-weight: 600;
+	font-family: var(--font-label);
+	background: var(--color-surface);
+	color: var(--color-ink);
+	cursor: pointer;
+	transition: all 0.2s;
+}
+button:hover {
+	background: var(--color-paper-deep);
+	border-color: var(--color-atlas);
+}
+button:focus {
+	outline: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-signal);
+	outline-offset: 2px;
+}
+
+/* ─── Images ─────────────────────────────────────────── */
+
+img {
+	border: none;
+}
+
+/* ─── Dividers ───────────────────────────────────────── */
+
+hr { border-color: var(--color-rule); }
+
+/* ─── Inputs ─────────────────────────────────────────── */
+
+input, select {
+	transition: border-color 0.2s, outline 0.2s;
+}
+input:focus, select:focus {
+	outline: none;
+}
+
+/* ─── Fade-section animation ─────────────────────────── */
+
+[data-fade] {
+	opacity: 0;
+	transform: translateY(18px);
+	transition: opacity 0.65s ease, transform 0.65s ease;
+}
+[data-fade].is-visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* ─── Page fade-in (shared) ──────────────────────────── */
+
+.page-root {
+	opacity: 0;
+	animation: page-in 0.35s ease 0.05s forwards;
+}
+@keyframes page-in {
+	to { opacity: 1; }
+}
+
+/* ─── Native scrollbar ───────────────────────────────── */
+
+::-webkit-scrollbar              { width: 4px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--color-ink); border-radius: 0; }
+::-webkit-scrollbar-thumb:hover  { background: var(--color-ink); }
+
+/* ─── Closing ornament (shared) ──────────────────────── */
+
+.closing-ornament {
+	color: var(--color-signal);
+	font-size: 14px;
+	user-select: none;
+}

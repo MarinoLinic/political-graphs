@@ -1,0 +1,13 @@
+---
+import { renderNavHtml } from 'white-atlas-shell';
+
+const navHtml = renderNavHtml({
+	pathname: Astro.url.pathname,
+	prefetch: (item) => item.key === 'charts',
+});
+---
+<Fragment set:html={navHtml} />
+<script>
+	import { initWhiteAtlasShell } from 'white-atlas-shell/client.js';
+	initWhiteAtlasShell();
+</script>

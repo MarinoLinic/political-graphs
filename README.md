@@ -1,39 +1,15 @@
-# Research charts
+# White Atlas Charts
 
-<img src="favicon.svg" width="56" height="56" alt="Research charts project icon">
-
-![Research charts workflow diagram](docs/readme-workflow.svg)
-
-## Screenshots
-
-Saved chart outputs illustrate the project; scenario curves are not observed future values.
-
-| Croatian football output example | Amish population scenario output example |
-| --- | --- |
-| ![Croatian football output example](docs/screenshots/example-01.png) | ![Amish population scenario output example](docs/screenshots/example-02.png) |
-
-Python scripts and saved figures for population, demographic and Croatian football topics. Each folder is an independent analysis with its own source inputs, parameters and output paths.
-
-## Browse
-
-| Folder | Contents |
-| --- | --- |
-| `amish/` | Population chart with historical values and scenario curves |
-| `haredi/` | Population scenario chart |
-| `black-on-white-homicide/` | Topic-specific homicide chart script and figures |
-| `croatia-football/` | Regional football-player map and boundary data |
-| [world-population](world-population/README.md) | UN WPP2024 extraction, regional aggregation and text summaries |
-
-## Reproduce a figure
-
-Use a local Python environment. The chart scripts use Matplotlib and NumPy; the WPP workbook pipeline uses openpyxl. Additional source files and topic-specific assumptions are described in each script or folder guide.
+The Astro gallery served at [whiteatlas.org/charts/](https://www.whiteatlas.org/charts/). It owns the gallery, chart detail pages, and published PNGs. The main site's Vercel rewrites forward `/charts/` and its descendants to this deployment. Generated CSS and JavaScript also stay under `/charts/`.
 
 ```powershell
-py -m pip install matplotlib numpy openpyxl
-cd amish
-py amish-growth-2100.py
+npm ci
+npm run build
+npm run preview
 ```
 
-Run a script from its own folder when it uses relative input paths. Edit its named input/theme parameters before running. Generated figures may overwrite that script's previous output, so preserve a copy when comparing revisions.
+Open `/charts/` on the preview URL. The build needs neither the main White Atlas checkout nor the private database. The shared navigation, typography and theme come from `white-atlas-shell`.
 
-The saved figures are examples of repository output, not newly verified statistics. Historical observations and extrapolated scenarios need separate interpretation. Recheck sources, dates and assumptions before publishing or making comparisons.
+The sibling `white-atlas-database/charts/` folder owns the Python renderers, data, and sources. To update the gallery, render and review the chart there, then run `npm run charts:publish -- --charts-site ../white-atlas-charts` from the database folder. Review and commit the catalog and its corresponding PNGs together. Keep the existing public slugs and image URLs stable.
+
+The previous `political-graphs` scripts, data, and images are preserved in Git history at `2289fb0`.
